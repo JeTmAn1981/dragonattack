@@ -149,10 +149,10 @@ function createGame(): GameState {
   const enemies: Enemy[] = [
     { id: 1, kind: 'soldier', x: 330, y: GROUND_Y - 38, w: 34, h: 38, vx: -1.7, health: 2, alive: true, cooldown: 0, facing: 'left' },
     { id: 2, kind: 'soldier', x: 980, y: GROUND_Y - 38, w: 34, h: 38, vx: 1.3, health: 2, alive: true, cooldown: 0, facing: 'right' },
-    { id: 3, kind: 'archer', x: 860, y: 345 - 36, w: 30, h: 36, vx: 0, health: 2, alive: true, cooldown: 120, facing: 'left' },
+    { id: 3, kind: 'archer', x: 860, y: 345 - 36, w: 54, h: 54, vx: 0, health: 2, alive: true, cooldown: 120, facing: 'left' },
     { id: 4, kind: 'knight', x: 1500, y: GROUND_Y - 48, w: 44, h: 48, vx: 1.8, health: 3, alive: true, cooldown: 0, facing: 'right' },
     { id: 5, kind: 'soldier', x: 2260, y: GROUND_Y - 38, w: 34, h: 38, vx: -0.7, health: 2, alive: true, cooldown: 0, facing: 'left' },
-    { id: 6, kind: 'archer', x: 2870, y: 340 - 36, w: 30, h: 36, vx: 0, health: 2, alive: true, cooldown: 110, facing: 'left' },
+    { id: 6, kind: 'archer', x: 2870, y: 340 - 36, w: 54, h: 54, vx: 0, health: 2, alive: true, cooldown: 110, facing: 'left' },
     { id: 7, kind: 'knight', x: 3680, y: GROUND_Y - 48, w: 44, h: 48, vx: 3.7, health: 3, alive: true, cooldown: 0, facing: 'right' },
   ]
 
