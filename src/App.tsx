@@ -4,9 +4,18 @@ import dragonIdle from './assets/dragon/south.png'
 import dragonRight from './assets/dragon/east.png'
 import dragonLeft from './assets/dragon/west.png'
 import dragonJump from './assets/dragon/north.png'
-import soldierSprite from './assets/enemies/soldier.svg'
-import archerSprite from './assets/enemies/archer.svg'
-import knightSprite from './assets/enemies/knight.svg'
+import soldierSouth from './assets/enemies/soldier/south.png'
+import soldierEast from './assets/enemies/soldier/east.png'
+import soldierWest from './assets/enemies/soldier/west.png'
+import soldierNorth from './assets/enemies/soldier/north.png'
+import archerSouth from './assets/enemies/archer/south.png'
+import archerEast from './assets/enemies/archer/east.png'
+import archerWest from './assets/enemies/archer/west.png'
+import archerNorth from './assets/enemies/archer/north.png'
+import knightSouth from './assets/enemies/knight/south.png'
+import knightEast from './assets/enemies/knight/east.png'
+import knightWest from './assets/enemies/knight/west.png'
+import knightNorth from './assets/enemies/knight/north.png'
 
 type GameStatus = 'ready' | 'playing' | 'won' | 'lost'
 type Facing = 'left' | 'right'
@@ -86,9 +95,9 @@ interface GameState {
 
 interface SpriteAssets {
   dragon: HTMLImageElement[]
-  soldier: HTMLImageElement | null
-  archer: HTMLImageElement | null
-  knight: HTMLImageElement | null
+  soldier: HTMLImageElement[]
+  archer: HTMLImageElement[]
+  knight: HTMLImageElement[]
 }
 
 const VIEW_WIDTH = 960
@@ -416,7 +425,7 @@ function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const inputRef = useRef<InputState>({ left: false, right: false, jumpPressed: false, jumpHeld: false, firePressed: false })
   const gameRef = useRef<GameState>(createGame())
-  const spriteAssetsRef = useRef<SpriteAssets>({ dragon: [], soldier: null, archer: null, knight: null })
+  const spriteAssetsRef = useRef<SpriteAssets>({ dragon: [], soldier: [], archer: [], knight: [] })
   const [status, setStatus] = useState<GameStatus>('ready')
   const [hud, setHud] = useState({ health: 100, score: 0 })
 
@@ -439,9 +448,9 @@ function App() {
 
     spriteAssetsRef.current = {
       dragon: [loadSprite(dragonIdle), loadSprite(dragonRight), loadSprite(dragonLeft), loadSprite(dragonJump)],
-      soldier: loadSprite(soldierSprite),
-      archer: loadSprite(archerSprite),
-      knight: loadSprite(knightSprite),
+      soldier: [loadSprite(soldierSouth), loadSprite(soldierEast), loadSprite(soldierWest), loadSprite(soldierNorth)],
+      archer: [loadSprite(archerSouth), loadSprite(archerEast), loadSprite(archerWest), loadSprite(archerNorth)],
+      knight: [loadSprite(knightSouth), loadSprite(knightEast), loadSprite(knightWest), loadSprite(knightNorth)],
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -737,11 +746,12 @@ function drawEnemy(context: CanvasRenderingContext2D, enemy: Enemy, time: number
   const bob = Math.sin((time + enemy.id * 12) / 12) * 2
   const spriteWidth = 192
   const spriteHeight = 192
+  const orientationFrame = enemy.facing === 'right' ? 1 : 2
   const image = enemy.kind === 'soldier'
-    ? sprites.soldier
+    ? sprites.soldier[orientationFrame] ?? sprites.soldier[0] ?? null
     : enemy.kind === 'archer'
-      ? sprites.archer
-      : sprites.knight
+      ? sprites.archer[orientationFrame] ?? sprites.archer[0] ?? null
+      : sprites.knight[orientationFrame] ?? sprites.knight[0] ?? null
 
   if (!image) {
     context.save()
