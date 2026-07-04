@@ -1,0 +1,12 @@
+export const VIEW_WIDTH = 960
+export const VIEW_HEIGHT = 540
+export const WORLD_WIDTH = 5000
+export const GROUND_Y = 470
+export const GRAVITY = 0.20
+export const PLAYER_SPRITE_GROUND_OFFSET = 55
+export const ENEMY_SPRITE_GROUND_OFFSET = 55
+export const PLAYER_SPEED = 2.1
+export const JUMP_POWER = 6.4
+export const HOVER_FRAMES = 90
+export const FIREBALL_SPEED = 4.1
+export const ARROW_SPEED = 2.3
